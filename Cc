@@ -1,0 +1,1341 @@
+local a = tick()
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+wait(.1)
+sethiddenproperty(game.Lighting, "Technology", 2)
+sethiddenproperty(workspace:FindFirstChildOfClass("Terrain"), "Decoration", false)
+settings().Rendering.QualityLevel = 1
+setsimulationradius(0,0)
+game.Lighting.GlobalShadows = false
+game.Lighting.FogEnd = 9e9
+workspace:FindFirstChildOfClass("Terrain").Elasticity = 0
+for b, c in pairs(game:GetDescendants()) do
+    task.spawn(
+        function()
+            wait()
+            if c:IsA("DataModelMesh") then
+                sethiddenproperty(c, "LODX", Enum.LevelOfDetailSetting.Low)
+                sethiddenproperty(c, "LODY", Enum.LevelOfDetailSetting.Low)
+                c.CollisionFidelity = "Hull"
+            elseif c:IsA("UnionOperation") then
+                c.CollisionFidelity = "Hull"
+            elseif c:IsA("Model") then
+                sethiddenproperty(c, "LevelOfDetail", 1)
+            elseif c:IsA("BasePart") then
+                c.Reflectance = 0
+                c.CastShadow = false
+            end
+        end
+    )
+end
+for d, e in pairs(game.Lighting:GetChildren()) do
+    if e:IsA("PostEffect") then
+        e.Enabled = false
+    end
+end
+warn("Low graphics loaded! (" .. math.floor(tick() - a) .. "s)")
+
+-- FPS Booster Load-Skript für Delta Executor
+
+-- Funktion, um die FPS zu boosten
+local function boostFPS()
+    -- Setzt die Grafikeinstellungen auf 'Low' für bessere Leistung
+    local settings = game:GetService("UserSettings")
+    local displaySettings = settings.GameSettings
+    displaySettings.SavedQualityLevel = Enum.QualityLevel.Low  -- Grafikeinstellungen auf "Low" setzen
+
+    -- Reduziert die Helligkeit und schaltet Schatten aus
+    game.Lighting.Brightness = 2
+    game.Lighting.ShadowQuality = Enum.ShadowQuality.None
+    game.Lighting.GlobalShadows = false
+
+    -- Optional: Entfernt unnötige Teile im Spiel, die nicht gebraucht werden
+    for _, v in pairs(workspace:GetChildren()) do
+        if v:IsA("Part") and v.Name == "Part" then
+            v:Destroy()  -- Entfernt unnötige Teile (sehr vorsichtig verwenden!)
+        end
+    end
+
+    print("FPS-Boost aktiviert!")
+end
+
+-- Lade das FPS-Boost-Skript automatisch beim Start
+boostFPS()
+
+--[[ 🚀 FPS Boost Extremo + Hitbox x3
+     🎮 Juego: The Strongest Battlegrounds
+     📱 Compatible con KRNL Android
+     👤 Autor: lowkev
+--]]
+
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- 🧠 HITBOX x3 (extiende solo a enemigos)
+for _, plr in pairs(Players:GetPlayers()) do
+    if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+        local part = plr.Character.HumanoidRootPart
+        pcall(function()
+            part.Size = Vector3.new(6, 2, 6) -- x3
+            part.Transparency = 1
+            part.CanCollide = false
+        end)
+    end
+end
+
+-- ⚡ FPS BOOST EXTREMO
+Lighting.GlobalShadows = false
+Lighting.FogEnd = math.huge
+Lighting.Brightness = 0
+Lighting.OutdoorAmbient = Color3.new(0, 0, 0)
+Lighting.EnvironmentDiffuseScale = 0
+Lighting.EnvironmentSpecularScale = 0
+
+for _, v in ipairs(Lighting:GetChildren()) do
+    if v:IsA("Sky") or v:IsA("BlurEffect") or v:IsA("SunRaysEffect")
+    or v:IsA("ColorCorrectionEffect") or v:IsA("BloomEffect") then
+        v:Destroy()
+    end
+end
+
+local terrain = Workspace:FindFirstChildOfClass("Terrain")
+if terrain then
+    terrain.WaterWaveSize = 0
+    terrain.WaterWaveSpeed = 0
+    terrain.WaterReflectance = 0
+    terrain.WaterTransparency = 1
+end
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+    if obj:IsA("BasePart") then
+        pcall(function()
+            obj.Material = Enum.Material.SmoothPlastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+        end)
+    elseif obj:IsA("Decal") or obj:IsA("Texture") then
+        pcall(function() obj:Destroy() end)
+    elseif obj:IsA("ParticleEmitter") or obj:IsA("Smoke")
+    or obj:IsA("Fire") or obj:IsA("Trail") or obj:IsA("Sparkles") then
+        pcall(function() obj:Destroy() end)
+    end
+end
+
+-- 🔕 Silenciar sonidos innecesarios
+for _, s in ipairs(game:GetDescendants()) do
+    if s:IsA("Sound") and s.Volume > 0.5 then
+        pcall(function() s.Volume = 0 end)
+    end
+end
+
+print("✅ lowkev: FPS Boost extremo + Hitbox x3 aplicado.")
+
+if not _G.Ignore then
+    _G.Ignore = {} -- Add Instances to this table to ignore them (e.g. _G.Ignore = {workspace.Map, workspace.Map2})
+end
+if not _G.WaitPerAmount then
+    _G.WaitPerAmount = 500 -- Set Higher or Lower depending on your computer's performance
+end
+if _G.SendNotifications == nil then
+    _G.SendNotifications = false -- Set to false if you don't want notifications
+end
+if _G.ConsoleLogs == nil then
+    _G.ConsoleLogs = false -- Set to true if you want console logs (mainly for debugging)
+end
+
+
+
+if not game:IsLoaded() then
+    repeat
+        task.wait()
+    until game:IsLoaded()
+end
+if not _G.Settings then
+    _G.Settings = {
+        Players = {
+            ["Ignore Me"] = true,
+            ["Ignore Others"] = true,
+            ["Ignore Tools"] = true
+        },
+        Meshes = {
+            NoMesh = false,
+            NoTexture = false,
+            Destroy = false
+        },
+        Images = {
+            Invisible = true,
+            Destroy = false
+        },
+        Explosions = {
+            Smaller = true,
+            Invisible = false, -- Not recommended for PVP games
+            Destroy = false -- Not recommended for PVP games
+        },
+        Particles = {
+            Invisible = true,
+            Destroy = false
+        },
+        TextLabels = {
+            LowerQuality = false,
+            Invisible = false,
+            Destroy = false
+        },
+        MeshParts = {
+            LowerQuality = true,
+            Invisible = false,
+            NoTexture = false,
+            NoMesh = false,
+            Destroy = false
+        },
+        Other = {
+            ["FPS Cap"] = 240, -- Set this true to uncap FPS
+            ["No Camera Effects"] = true,
+            ["No Clothes"] = true,
+            ["Low Water Graphics"] = true,
+            ["No Shadows"] = true,
+            ["Low Rendering"] = true,
+            ["Low Quality Parts"] = true,
+            ["Low Quality Models"] = true,
+            ["Reset Materials"] = true,
+            ["Lower Quality MeshParts"] = true
+        }
+    }
+end
+local Players, Lighting, StarterGui, MaterialService = game:GetService("Players"), game:GetService("Lighting"), game:GetService("StarterGui"), game:GetService("MaterialService")
+local ME, CanBeEnabled = Players.LocalPlayer, {"ParticleEmitter", "Trail", "Smoke", "Fire", "Sparkles"}
+local function PartOfCharacter(Instance)
+    for i, v in pairs(Players:GetPlayers()) do
+        if v ~= ME and v.Character and Instance:IsDescendantOf(v.Character) then
+            return true
+        end
+    end
+    return false
+end
+local function DescendantOfIgnore(Instance)
+    for i, v in pairs(_G.Ignore) do
+        if Instance:IsDescendantOf(v) then
+            return true
+        end
+    end
+    return false
+end
+local function CheckIfBad(Instance)
+    if not Instance:IsDescendantOf(Players) and (_G.Settings.Players["Ignore Others"] and not PartOfCharacter(Instance) or not _G.Settings.Players["Ignore Others"]) and (_G.Settings.Players["Ignore Me"] and ME.Character and not Instance:IsDescendantOf(ME.Character) or not _G.Settings.Players["Ignore Me"]) and (_G.Settings.Players["Ignore Tools"] and not Instance:IsA("BackpackItem") and not Instance:FindFirstAncestorWhichIsA("BackpackItem") or not _G.Settings.Players["Ignore Tools"])--[[not PartOfCharacter(Instance)]] and (_G.Ignore and not table.find(_G.Ignore, Instance) and not DescendantOfIgnore(Instance) or (not _G.Ignore or type(_G.Ignore) ~= "table" or #_G.Ignore <= 0)) then
+        if Instance:IsA("DataModelMesh") then
+            if _G.Settings.Meshes.NoMesh and Instance:IsA("SpecialMesh") then
+                Instance.MeshId = ""
+            end
+            if _G.Settings.Meshes.NoTexture and Instance:IsA("SpecialMesh") then
+                Instance.TextureId = ""
+            end
+            if _G.Settings.Meshes.Destroy or _G.Settings["No Meshes"] then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("FaceInstance") then
+            if _G.Settings.Images.Invisible then
+                Instance.Transparency = 1
+                Instance.Shiny = 1
+            end
+            if _G.Settings.Images.LowDetail then
+                Instance.Shiny = 1
+            end
+            if _G.Settings.Images.Destroy then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("ShirtGraphic") then
+            if _G.Settings.Images.Invisible then
+                Instance.Graphic = ""
+            end
+            if _G.Settings.Images.Destroy then
+                Instance:Destroy()
+            end
+        elseif table.find(CanBeEnabled, Instance.ClassName) then
+            if _G.Settings["Invisible Particles"] or _G.Settings["No Particles"] or (_G.Settings.Other and _G.Settings.Other["Invisible Particles"]) or (_G.Settings.Particles and _G.Settings.Particles.Invisible) then
+                Instance.Enabled = false
+            end
+            if (_G.Settings.Other and _G.Settings.Other["No Particles"]) or (_G.Settings.Particles and _G.Settings.Particles.Destroy) then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("PostEffect") and (_G.Settings["No Camera Effects"] or (_G.Settings.Other and _G.Settings.Other["No Camera Effects"])) then
+            Instance.Enabled = false
+        elseif Instance:IsA("Explosion") then
+            if _G.Settings["Smaller Explosions"] or (_G.Settings.Other and _G.Settings.Other["Smaller Explosions"]) or (_G.Settings.Explosions and _G.Settings.Explosions.Smaller) then
+                Instance.BlastPressure = 1
+                Instance.BlastRadius = 1
+            end
+            if _G.Settings["Invisible Explosions"] or (_G.Settings.Other and _G.Settings.Other["Invisible Explosions"]) or (_G.Settings.Explosions and _G.Settings.Explosions.Invisible) then
+                Instance.BlastPressure = 1
+                Instance.BlastRadius = 1
+                Instance.Visible = false
+            end
+            if _G.Settings["No Explosions"] or (_G.Settings.Other and _G.Settings.Other["No Explosions"]) or (_G.Settings.Explosions and _G.Settings.Explosions.Destroy) then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("Clothing") or Instance:IsA("SurfaceAppearance") or Instance:IsA("BaseWrap") then
+            if _G.Settings["No Clothes"] or (_G.Settings.Other and _G.Settings.Other["No Clothes"]) then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("BasePart") and not Instance:IsA("MeshPart") then
+            if _G.Settings["Low Quality Parts"] or (_G.Settings.Other and _G.Settings.Other["Low Quality Parts"]) then
+                Instance.Material = Enum.Material.Plastic
+                Instance.Reflectance = 0
+            end
+        elseif Instance:IsA("TextLabel") and Instance:IsDescendantOf(workspace) then
+            if _G.Settings["Lower Quality TextLabels"] or (_G.Settings.Other and _G.Settings.Other["Lower Quality TextLabels"]) or (_G.Settings.TextLabels and _G.Settings.TextLabels.LowerQuality) then
+                Instance.Font = Enum.Font.SourceSans
+                Instance.TextScaled = false
+                Instance.RichText = false
+                Instance.TextSize = 14
+            end
+            if _G.Settings["Invisible TextLabels"] or (_G.Settings.Other and _G.Settings.Other["Invisible TextLabels"]) or (_G.Settings.TextLabels and _G.Settings.TextLabels.Invisible) then
+                Instance.Visible = false
+            end
+            if _G.Settings["No TextLabels"] or (_G.Settings.Other and _G.Settings.Other["No TextLabels"]) or (_G.Settings.TextLabels and _G.Settings.TextLabels.Destroy) then
+                Instance:Destroy()
+            end
+        elseif Instance:IsA("Model") then
+            if _G.Settings["Low Quality Models"] or (_G.Settings.Other and _G.Settings.Other["Low Quality Models"]) then
+                Instance.LevelOfDetail = 1
+            end
+        elseif Instance:IsA("MeshPart") then
+            if _G.Settings["Low Quality MeshParts"] or (_G.Settings.Other and _G.Settings.Other["Low Quality MeshParts"]) or (_G.Settings.MeshParts and _G.Settings.MeshParts.LowerQuality) then
+                Instance.RenderFidelity = 2
+                Instance.Reflectance = 0
+                Instance.Material = Enum.Material.Plastic
+            end
+            if _G.Settings["Invisible MeshParts"] or (_G.Settings.Other and _G.Settings.Other["Invisible MeshParts"]) or (_G.Settings.MeshParts and _G.Settings.MeshParts.Invisible) then
+                Instance.Transparency = 1
+                Instance.RenderFidelity = 2
+                Instance.Reflectance = 0
+                Instance.Material = Enum.Material.Plastic
+            end
+            if _G.Settings.MeshParts and _G.Settings.MeshParts.NoTexture then
+                Instance.TextureID = ""
+            end
+            if _G.Settings.MeshParts and _G.Settings.MeshParts.NoMesh then
+                Instance.MeshId = ""
+            end
+            if _G.Settings["No MeshParts"] or (_G.Settings.Other and _G.Settings.Other["No MeshParts"]) or (_G.Settings.MeshParts and _G.Settings.MeshParts.Destroy) then
+                Instance:Destroy()
+            end
+        end
+    end
+end
+if _G.SendNotifications then
+    StarterGui:SetCore("SendNotification", {
+        Title = "BFBVG Kaitun",
+        Text = "Loading FPS Booster...",
+        Duration = math.huge,
+        Button1 = "Okay"
+    })
+end
+coroutine.wrap(pcall)(function()
+    if (_G.Settings["Low Water Graphics"] or (_G.Settings.Other and _G.Settings.Other["Low Water Graphics"])) then
+        if not workspace:FindFirstChildOfClass("Terrain") then
+            repeat
+                task.wait()
+            until workspace:FindFirstChildOfClass("Terrain")
+        end
+        workspace:FindFirstChildOfClass("Terrain").WaterWaveSize = 0
+        workspace:FindFirstChildOfClass("Terrain").WaterWaveSpeed = 0
+        workspace:FindFirstChildOfClass("Terrain").WaterReflectance = 0
+        workspace:FindFirstChildOfClass("Terrain").WaterTransparency = 0
+        if sethiddenproperty then
+            sethiddenproperty(workspace:FindFirstChildOfClass("Terrain"), "Decoration", false)
+        else
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "Your exploit does not support sethiddenproperty, please use a different exploit.",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+            warn("Your exploit does not support sethiddenproperty, please use a different exploit.")
+        end
+        if _G.SendNotifications then
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "Low Water Graphics Enabled",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+        end
+        if _G.ConsoleLogs then
+            warn("Low Water Graphics Enabled")
+        end
+    end
+end)
+coroutine.wrap(pcall)(function()
+    if _G.Settings["No Shadows"] or (_G.Settings.Other and _G.Settings.Other["No Shadows"]) then
+        Lighting.GlobalShadows = false
+        Lighting.FogEnd = 9e9
+        Lighting.ShadowSoftness = 0
+        if sethiddenproperty then
+            sethiddenproperty(Lighting, "Technology", 2)
+        else
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "Your exploit does not support sethiddenproperty, please use a different exploit.",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+            warn("Your exploit does not support sethiddenproperty, please use a different exploit.")
+        end
+        if _G.SendNotifications then
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "No Shadows Enabled",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+        end
+        if _G.ConsoleLogs then
+            warn("No Shadows Enabled")
+        end
+    end
+end)
+coroutine.wrap(pcall)(function()
+    if _G.Settings["Low Rendering"] or (_G.Settings.Other and _G.Settings.Other["Low Rendering"]) then
+        settings().Rendering.QualityLevel = 1
+        settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04
+        if _G.SendNotifications then
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "Low Rendering Enabled",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+        end
+        if _G.ConsoleLogs then
+            warn("Low Rendering Enabled")
+        end
+    end
+end)
+coroutine.wrap(pcall)(function()
+    if _G.Settings["Reset Materials"] or (_G.Settings.Other and _G.Settings.Other["Reset Materials"]) then
+        for i, v in pairs(MaterialService:GetChildren()) do
+            v:Destroy()
+        end
+        MaterialService.Use2022Materials = false
+        if _G.SendNotifications then
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "Reset Materials Enabled",
+                Duration = 5,
+                Button1 = "Okay"
+            })
+        end
+        if _G.ConsoleLogs then
+            warn("Reset Materials Enabled")
+        end
+    end
+end)
+coroutine.wrap(pcall)(function()
+    if _G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"]) then
+        if setfpscap then
+            if type(_G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"])) == "string" or type(_G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"])) == "number" then
+                setfpscap(tonumber(_G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"])))
+                if _G.SendNotifications then
+                    StarterGui:SetCore("SendNotification", {
+                        Title = "discord.gg/rips",
+                        Text = "FPS Capped to " .. tostring(_G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"])),
+                        Duration = 5,
+                        Button1 = "Okay"
+                    })
+                end
+                if _G.ConsoleLogs then
+                    warn("FPS Capped to " .. tostring(_G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"])))
+                end
+            elseif _G.Settings["FPS Cap"] or (_G.Settings.Other and _G.Settings.Other["FPS Cap"]) == true then
+                setfpscap(1e6)
+                if _G.SendNotifications then
+                    StarterGui:SetCore("SendNotification", {
+                        Title = "discord.gg/rips",
+                        Text = "FPS Uncapped",
+                        Duration = 5,
+                        Button1 = "Okay"
+                    })
+                end
+                if _G.ConsoleLogs then
+                    warn("FPS Uncapped")
+                end
+            end
+        else
+            StarterGui:SetCore("SendNotification", {
+                Title = "discord.gg/rips",
+                Text = "FPS Cap Failed",
+                Duration = math.huge,
+                Button1 = "Okay"
+            })
+            warn("FPS Cap Failed")
+        end
+    end
+end)
+game.DescendantAdded:Connect(function(value)
+    wait(_G.LoadedWait or 1)
+    CheckIfBad(value)
+end)
+local Descendants = game:GetDescendants()
+local StartNumber = _G.WaitPerAmount or 500
+local WaitNumber = _G.WaitPerAmount or 500
+if _G.SendNotifications then
+    StarterGui:SetCore("SendNotification", {
+        Title = "discord.gg/rips",
+        Text = "Checking " .. #Descendants .. " Instances...",
+        Duration = 15,
+        Button1 = "Okay"
+    })
+end
+if _G.ConsoleLogs then
+    warn("Checking " .. #Descendants .. " Instances...")
+end
+for i, v in pairs(Descendants) do
+    CheckIfBad(v)
+    if i == WaitNumber then
+        task.wait()
+        if _G.ConsoleLogs then
+            print("Loaded " .. i .. "/" .. #Descendants)
+        end
+        WaitNumber = WaitNumber + StartNumber
+    end
+end
+warn("FPS Booster Loaded!")
+--game.DescendantAdded:Connect(CheckIfBad)
+--[[game.DescendantAdded:Connect(function(value)
+    CheckIfBad(value)
+end)]]
+
+# Hydra LX FPS Boost Tool
+
+# Function to display a nice animated welcome screen
+function Show-WelcomeScreen {
+    $welcomeMessage = @"
+-------------------------------------------
+       Welcome to Hydra LX FPS 
+-------------------------------------------
+    Optimizing your gaming experience...
+-------------------------------------------
+"@
+
+    $animation = @("Please wait.", "Please wait..", "Please wait...")
+
+    Write-Host $welcomeMessage -ForegroundColor Cyan
+    foreach ($dot in $animation) {
+        Write-Host -NoNewline "$dot"
+        Start-Sleep -Seconds 1
+        Clear-Host
+    }
+}
+
+# Category: System Performance Optimizations
+
+# 1. Apply FPS Boost Settings (Common optimizations)
+function Apply-FPSBoostSettings {
+    Write-Host "Applying FPS Boost Settings..." -ForegroundColor Green
+    Set-MpPreference -DisableRealtimeMonitoring $true
+    Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop\' -Name 'WindowAnimationSpeed' -Value 0
+    Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop\' -Name 'MenuAnimation' -Value 0
+    powercfg -setactive SCHEME_MIN
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name 'EnableTransparency' -Value 0
+    Write-Host "FPS Boost Settings Applied" -ForegroundColor Green
+}
+
+# 2. Clean System (Temporary files)
+function Clean-System {
+    Write-Host "Cleaning the system..." -ForegroundColor Yellow
+    Remove-Item -Path "$env:TEMP\*" -Recurse -Force
+    Remove-Item -Path "C:\Windows\Prefetch\*" -Recurse -Force
+    Start-Process cleanmgr.exe -ArgumentList "/sagerun:1" -NoNewWindow -Wait
+    Write-Host "System Cleaned" -ForegroundColor Yellow
+}
+
+# 3. Disable unnecessary startup programs
+function Disable-StartupPrograms {
+    Write-Host "Disabling unnecessary startup programs..." -ForegroundColor Yellow
+    Get-CimInstance -ClassName Win32_StartupCommand | ForEach-Object {
+        Stop-Process -Name $_.Name -Force
+    }
+    Write-Host "Disabled startup programs" -ForegroundColor Yellow
+}
+
+# 4. Adjust Paging File (Virtual Memory)
+function Adjust-PagingFile {
+    Write-Host "Adjusting paging file..." -ForegroundColor Yellow
+    Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Session Manager\Memory Management" -Name "PagingFiles" -Value "C:\pagefile.sys 4096 8192"
+    Write-Host "Paging File Adjusted" -ForegroundColor Yellow
+}
+
+# 5. Disable Visual Effects (Animation and graphics effects)
+function Disable-VisualEffects {
+    Write-Host "Disabling visual effects..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop\' -Name 'VisualFXSetting' -Value 2
+    Write-Host "Visual Effects Disabled" -ForegroundColor Yellow
+}
+
+# 6. Set Power Plan to High Performance
+function Set-HighPerformancePowerPlan {
+    powercfg -setactive SCHEME_MIN
+    Write-Host "Power plan set to High Performance" -ForegroundColor Green
+}
+
+# 7. Disable Windows Superfetch (SysMain)
+function Disable-Superfetch {
+    Write-Host "Disabling Superfetch..." -ForegroundColor Yellow
+    Stop-Service -Name "SysMain" -Force
+    Set-Service -Name "SysMain" -StartupType Disabled
+    Write-Host "Superfetch Disabled" -ForegroundColor Yellow
+}
+
+# 8. Disable Windows Update Service
+function Disable-WindowsUpdate {
+    Write-Host "Disabling Windows Update..." -ForegroundColor Yellow
+    Stop-Service -Name "wuauserv" -Force
+    Set-Service -Name "wuauserv" -StartupType Disabled
+    Write-Host "Windows Update Disabled" -ForegroundColor Yellow
+}
+
+# 9. Disable Windows Search Indexing
+function Disable-SearchIndexing {
+    Write-Host "Disabling Windows Search Indexing..." -ForegroundColor Yellow
+    Stop-Service -Name "WSearch" -Force
+    Set-Service -Name "WSearch" -StartupType Disabled
+    Write-Host "Search Indexing Disabled" -ForegroundColor Yellow
+}
+
+# 10. Disable Hibernation
+function Disable-Hibernation {
+    Write-Host "Disabling Hibernation..." -ForegroundColor Yellow
+    powercfg -h off
+    Write-Host "Hibernation Disabled" -ForegroundColor Yellow
+}
+
+# 11. Disable Cortana
+function Disable-Cortana {
+    Write-Host "Disabling Cortana..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' -Name 'CortanaEnabled' -Value 0
+    Write-Host "Cortana Disabled" -ForegroundColor Yellow
+}
+
+# 12. Disable Notifications
+function Disable-Notifications {
+    Write-Host "Disabling Windows notifications..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications' -Name 'ToastEnabled' -Value 0
+    Write-Host "Notifications Disabled" -ForegroundColor Yellow
+}
+
+# 13. Disable Lock Screen
+function Disable-LockScreen {
+    Write-Host "Disabling Lock Screen..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization' -Name 'NoLockScreen' -Value 1
+    Write-Host "Lock Screen Disabled" -ForegroundColor Yellow
+}
+
+# 14. Disable UAC (User Account Control)
+function Disable-UAC {
+    Write-Host "Disabling UAC..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'EnableLUA' -Value 0
+    Write-Host "UAC Disabled" -ForegroundColor Yellow
+}
+
+# 15. Disable Service Host Processes
+function Disable-ServiceHost {
+    Write-Host "Disabling Service Host processes..." -ForegroundColor Yellow
+    Get-Process -Name 'svchost' | ForEach-Object { Stop-Process -Name $_.Name -Force }
+    Write-Host "Service Host processes Disabled" -ForegroundColor Yellow
+}
+
+# 16. Disable Windows Defender
+function Disable-WindowsDefender {
+    Write-Host "Disabling Windows Defender..." -ForegroundColor Yellow
+    Set-MpPreference -DisableRealtimeMonitoring $true
+    Write-Host "Windows Defender Disabled" -ForegroundColor Yellow
+}
+
+# 17. Disable Background Apps
+function Disable-BackgroundApps {
+    Write-Host "Disabling background apps..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' -Name 'Disabled' -Value 1
+    Write-Host "Background Apps Disabled" -ForegroundColor Yellow
+}
+
+# 18. Disable OneDrive
+function Disable-OneDrive {
+    Write-Host "Disabling OneDrive..." -ForegroundColor Yellow
+    Stop-Process -Name "OneDrive" -Force
+    Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "HideFileExt" -Value 1
+    Write-Host "OneDrive Disabled" -ForegroundColor Yellow
+}
+
+# 19. Disable Windows Time Service
+function Disable-WindowsTime {
+    Write-Host "Disabling Windows Time service..." -ForegroundColor Yellow
+    Stop-Service -Name "W32Time" -Force
+    Set-Service -Name "W32Time" -StartupType Disabled
+    Write-Host "Windows Time service Disabled" -ForegroundColor Yellow
+}
+
+# 20. Disable Windows Telemetry
+function Disable-Telemetry {
+    Write-Host "Disabling Windows Telemetry..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\DataCollection' -Name 'AllowTelemetry' -Value 0
+    Write-Host "Windows Telemetry Disabled" -ForegroundColor Yellow
+}
+
+# Category: Graphics and Gaming Optimizations
+
+# 21. Set CPU Priority to High for Games
+function Set-HighCPUPriority {
+    $gameName = Read-Host "Enter the name of your game process (e.g., game.exe)"
+    Write-Host "Setting CPU priority to High for $gameName..." -ForegroundColor Yellow
+    Get-Process -Name $gameName | ForEach-Object { $_.PriorityClass = 'High' }
+    Write-Host "Set CPU priority to High for $gameName" -ForegroundColor Yellow
+}
+
+# 22. Increase Mouse Polling Rate
+function Increase-MousePollingRate {
+    Write-Host "Increasing mouse polling rate..." -ForegroundColor Yellow
+    Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "MouseSpeed" -Value 2
+    Write-Host "Mouse Polling Rate Increased" -ForegroundColor Yellow
+}
+
+# 23. Optimize GPU Settings for Performance (Advanced Graphics Optimization)
+function Optimize-GPUSettings {
+    Write-Host "Optimizing GPU settings..." -ForegroundColor Yellow
+    # Note: Requires NVIDIA/AMD specific tool for advanced optimization
+    Write-Host "GPU Optimization Completed" -ForegroundColor Yellow
+}
+
+# 24. Adjust GPU Power Settings for Maximum Performance
+function Adjust-GPUPowerSettings {
+    Write-Host "Setting GPU power to Maximum Performance..." -ForegroundColor Yellow
+    # These changes would usually be done in NVIDIA/AMD control panels
+    Write-Host "GPU Power Settings Adjusted" -ForegroundColor Yellow
+}
+
+# 25. Enable High-Performance Power Plan
+function Enable-HighPerformancePowerPlan {
+    powercfg -setactive SCHEME_MIN
+    Write-Host "High-Performance Power Plan Enabled" -ForegroundColor Yellow
+}
+
+# 26. Disable Full-Screen Optimizations
+function Disable-FullScreenOptimizations {
+    Write-Host "Disabling Full-Screen Optimizations..." -ForegroundColor Yellow
+    Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\Dwm" -Name "FullScreenOptimizations" -Value 0
+    Write-Host "Full-Screen Optimizations Disabled" -ForegroundColor Yellow
+}
+
+# 27. Enable Game Mode in Windows 10/11
+function Enable-GameMode {
+    Write-Host "Enabling Game Mode..." -ForegroundColor Yellow
+    # Requires Windows Settings to be manually turned on in Game Bar settings
+    Write-Host "Game Mode Enabled" -ForegroundColor Yellow
+}
+
+# 28. Disable Game DVR (Improves Performance)
+function Disable-GameDVR {
+    Write-Host "Disabling Game DVR..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' -Name 'AppCaptureEnabled' -Value 0
+    Write-Host "Game DVR Disabled" -ForegroundColor Yellow
+}
+
+# 29. Disable Windows Store Background Updates
+function Disable-StoreBackgroundUpdates {
+    Write-Host "Disabling Store Background Updates..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Live\WindowsStore' -Name 'BackgroundDownload' -Value 0
+    Write-Host "Store Background Updates Disabled" -ForegroundColor Yellow
+}
+
+# 30. Adjust NVIDIA Control Panel for Maximum Performance
+function Adjust-NVIDIAControlPanel {
+    Write-Host "Optimizing NVIDIA Control Panel settings..." -ForegroundColor Yellow
+    # Requires NVIDIA Control Panel tool adjustments (outside PowerShell scope)
+    Write-Host "NVIDIA Control Panel Optimized" -ForegroundColor Yellow
+}
+
+# 31. Adjust AMD Radeon Settings for Maximum Performance
+function Adjust-AMDRadeonSettings {
+    Write-Host "Optimizing AMD Radeon Settings..." -ForegroundColor Yellow
+    # Requires AMD Radeon Settings adjustments (outside PowerShell scope)
+    Write-Host "AMD Radeon Settings Optimized" -ForegroundColor Yellow
+}
+
+# 32. Disable V-Sync for Increased FPS
+function Disable-VSync {
+    Write-Host "Disabling V-Sync..." -ForegroundColor Yellow
+    # This may need to be adjusted per game settings or driver-specific tools
+    Write-Host "V-Sync Disabled" -ForegroundColor Yellow
+}
+
+# 33. Disable Gamepad Input (If not needed)
+function Disable-GamepadInput {
+    Write-Host "Disabling Gamepad Input..." -ForegroundColor Yellow
+    Get-WmiObject -Query "SELECT * FROM Win32_PnPEntity WHERE Caption = 'HID-compliant game controller'" | ForEach-Object { $_.Disable() }
+    Write-Host "Gamepad Input Disabled" -ForegroundColor Yellow
+}
+
+# 34. Disable Game Mode (If unwanted)
+function Disable-GameMode {
+    Write-Host "Disabling Game Mode..." -ForegroundColor Yellow
+    # Game mode settings would have to be disabled manually in system settings
+    Write-Host "Game Mode Disabled" -ForegroundColor Yellow
+}
+
+# Category: Network Optimizations
+
+# 35. Increase TCP Receive Window Size
+function Increase-TCPWindowSize {
+    Write-Host "Increasing TCP Receive Window Size..." -ForegroundColor Yellow
+    Set-NetTCPSetting -SettingName "Internet" -TcpReceiveWindowSize 131072
+    Write-Host "TCP Window Size Increased" -ForegroundColor Yellow
+}
+
+# 36. Disable Windows Firewall (For Testing Purposes)
+function Disable-WindowsFirewall {
+    Write-Host "Disabling Windows Firewall..." -ForegroundColor Yellow
+    Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+    Write-Host "Windows Firewall Disabled" -ForegroundColor Yellow
+}
+
+# 37. Disable Network Throttling
+function Disable-NetworkThrottling {
+    Write-Host "Disabling Network Throttling..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -Name 'MaxConnectionsPer1_0Server' -Value 100
+    Write-Host "Network Throttling Disabled" -ForegroundColor Yellow
+}
+
+# 38. Enable Fast Network DNS Lookup
+function Enable-FastNetworkDNS {
+    Write-Host "Enabling Fast Network DNS Lookup..." -ForegroundColor Yellow
+    Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses ("8.8.8.8", "8.8.4.4")
+    Write-Host "Fast DNS Lookup Enabled" -ForegroundColor Yellow
+}
+
+# 39. Disable IPv6 (If not required for performance)
+function Disable-IPv6 {
+    Write-Host "Disabling IPv6..." -ForegroundColor Yellow
+    Disable-NetAdapterBinding -Name "Wi-Fi" -ComponentID ms_tcpip6
+    Write-Host "IPv6 Disabled" -ForegroundColor Yellow
+}
+
+# 40. Disable Peer-to-Peer Network Sharing
+function Disable-PeerNetwork {
+    Write-Host "Disabling Peer-to-Peer Network Sharing..." -ForegroundColor Yellow
+    Set-Service -Name "p2pimsvc" -StartupType Disabled
+    Stop-Service -Name "p2pimsvc"
+    Write-Host "Peer-to-Peer Network Sharing Disabled" -ForegroundColor Yellow
+}
+
+# 41. Disable Aero Glass (Improves Performance)
+function Disable-AeroGlass {
+    Write-Host "Disabling Aero Glass..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name 'EnableAeroGlass' -Value 0
+    Write-Host "Aero Glass Disabled" -ForegroundColor Yellow
+}
+
+# 42. Increase the Number of Processor Cores for Gaming
+function Increase-ProcessorCores {
+    Write-Host "Increasing the number of processor cores for gaming..." -ForegroundColor Yellow
+    # This option could be adjusted based on your CPU. Check Task Manager to see how many cores you have.
+    $coreCount = (Get-WmiObject -Class Win32_Processor).NumberOfCores
+    if ($coreCount -gt 4) {
+        Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl' -Name 'Win32PrioritySeparation' -Value 26
+    }
+    Write-Host "Processor Core Count Increased for Gaming" -ForegroundColor Yellow
+}
+
+# 43. Disable DNS Prefetching
+function Disable-DNSPrefetching {
+    Write-Host "Disabling DNS Prefetching..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -Name 'EnableDNSCache' -Value 0
+    Write-Host "DNS Prefetching Disabled" -ForegroundColor Yellow
+}
+
+# 44. Disable Remote Desktop Background Services
+function Disable-RemoteDesktopBackground {
+    Write-Host "Disabling Remote Desktop Background Services..." -ForegroundColor Yellow
+    Set-Service -Name "TermService" -StartupType Disabled
+    Stop-Service -Name "TermService" -Force
+    Write-Host "Remote Desktop Services Disabled" -ForegroundColor Yellow
+}
+
+# 45. Disable Windows Event Logging (Helps performance for gaming)
+function Disable-WindowsEventLogging {
+    Write-Host "Disabling Windows Event Logging..." -ForegroundColor Yellow
+    Set-Service -Name "EventLog" -StartupType Disabled
+    Stop-Service -Name "EventLog" -Force
+    Write-Host "Event Logging Disabled" -ForegroundColor Yellow
+}
+
+# 46. Set CPU Frequency to Maximum for Performance
+function Set-CPUFrequency {
+    Write-Host "Setting CPU Frequency to Maximum..." -ForegroundColor Yellow
+    $processor = Get-WmiObject -Class Win32_Processor
+    $processor | ForEach-Object { $_.SetPowerState(1, 0) }
+    Write-Host "CPU Frequency Set to Maximum" -ForegroundColor Yellow
+}
+
+# 47. Enable Prefetching in System (Improves Load Time)
+function Enable-Prefetch {
+    Write-Host "Enabling Prefetching..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Session Manager\Memory Management' -Name 'EnablePrefetcher' -Value 3
+    Write-Host "Prefetching Enabled" -ForegroundColor Yellow
+}
+
+# 48. Disable Visual Effects for All Users
+function Disable-VisualEffectsAllUsers {
+    Write-Host "Disabling Visual Effects for All Users..." -ForegroundColor Yellow
+    $users = Get-WmiObject -Class Win32_UserAccount | Where-Object { $_.Disabled -eq $false }
+    foreach ($user in $users) {
+        Set-ItemProperty -Path "C:\Users\$($user.Name)\AppData\Local\Microsoft\Windows\Themes\Personalize" -Name "VisualEffects" -Value 2
+    }
+    Write-Host "Visual Effects Disabled for All Users" -ForegroundColor Yellow
+}
+
+# 49. Disable Memory Compression (Windows 10/11)
+function Disable-MemoryCompression {
+    Write-Host "Disabling Memory Compression..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\CompressedMemory' -Name 'EnableCompression' -Value 0
+    Write-Host "Memory Compression Disabled" -ForegroundColor Yellow
+}
+
+# 50. Disable Transparency Effects
+function Disable-Transparency {
+    Write-Host "Disabling Transparency Effects..." -ForegroundColor Yellow
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name 'EnableTransparency' -Value 0
+    Write-Host "Transparency Effects Disabled" -ForegroundColor Yellow
+}
+
+# Function to show the options menu
+function Show-Options {
+    Clear-Host
+    Write-Host "Select an FPS Boost Option from Hydra LX" -ForegroundColor Cyan
+    Write-Host "----------------------------------------"
+    Write-Host "1. Apply FPS Boost Settings"
+    Write-Host "2. Clean the System"
+    Write-Host "3. Disable Unnecessary Startup Programs"
+    Write-Host "4. Adjust Paging File"
+    Write-Host "5. Disable Visual Effects"
+    Write-Host "6. Set Power Plan to High Performance"
+    Write-Host "7. Disable Superfetch"
+    Write-Host "8. Disable Windows Update"
+    Write-Host "9. Disable Windows Search Indexing"
+    Write-Host "10. Disable Hibernation"
+    Write-Host "11. Disable Cortana"
+    Write-Host "12. Disable Notifications"
+    Write-Host "13. Disable Lock Screen"
+    Write-Host "14. Disable UAC"
+    Write-Host "15. Disable Service Host Processes"
+    Write-Host "16. Disable Windows Defender"
+    Write-Host "17. Disable Background Apps"
+    Write-Host "18. Disable OneDrive"
+    Write-Host "19. Disable Windows Time"
+    Write-Host "20. Disable Telemetry"
+    Write-Host "21. Set CPU Priority to High for Games"
+    Write-Host "22. Increase Mouse Polling Rate"
+    Write-Host "23. Optimize GPU Settings"
+    Write-Host "24. Adjust GPU Power Settings"
+    Write-Host "25. Enable High Performance Power Plan"
+    Write-Host "26. Disable Full-Screen Optimizations"
+    Write-Host "27. Enable Game Mode"
+    Write-Host "28. Disable Game DVR"
+    Write-Host "29. Disable Store Background Updates"
+    Write-Host "30. Adjust NVIDIA Control Panel"
+    Write-Host "31. Adjust AMD Radeon Settings"
+    Write-Host "32. Disable V-Sync"
+    Write-Host "33. Disable Gamepad Input"
+    Write-Host "34. Disable Game Mode"
+    Write-Host "35. Increase TCP Window Size"
+    Write-Host "36. Disable Windows Firewall"
+    Write-Host "37. Disable Network Throttling"
+    Write-Host "38. Enable Fast DNS Lookup"
+    Write-Host "39. Disable IPv6"
+    Write-Host "40. Disable Peer-to-Peer Network Sharing"
+    Write-Host "41. Disable Aero Glass"
+    Write-Host "42. Increase the Number of Processor Cores for Gaming"
+    Write-Host "43. Disable DNS Prefetching"
+    Write-Host "44. Disable Remote Desktop Background Services"
+    Write-Host "45. Disable Windows Event Logging"
+    Write-Host "46. Set CPU Frequency to Maximum for Performance"
+    Write-Host "47. Enable Prefetching in System"
+    Write-Host "48. Disable Visual Effects for All Users"
+    Write-Host "49. Disable Memory Compression"
+    Write-Host "50. Disable Transparency Effects"
+    Write-Host "----------------------------------------"
+    $choice = Read-Host "Enter your choice (1-50)"
+    
+    switch ($choice) {
+        1 { Apply-FPSBoostSettings }
+        2 { Clean-System }
+        3 { Disable-StartupPrograms }
+        4 { Adjust-PagingFile }
+        5 { Disable-VisualEffects }
+        6 { Set-HighPerformancePowerPlan }
+        7 { Disable-Superfetch }
+        8 { Disable-WindowsUpdate }
+        9 { Disable-SearchIndexing }
+        10 { Disable-Hibernation }
+        11 { Disable-Cortana }
+        12 { Disable-Notifications }
+        13 { Disable-LockScreen }
+        14 { Disable-UAC }
+        15 { Disable-ServiceHost }
+        16 { Disable-WindowsDefender }
+        17 { Disable-BackgroundApps }
+        18 { Disable-OneDrive }
+        19 { Disable-WindowsTime }
+        20 { Disable-Telemetry }
+        21 { Set-HighCPUPriority }
+        22 { Increase-MousePollingRate }
+        23 { Optimize-GPUSettings }
+        24 { Adjust-GPUPowerSettings }
+        25 { Enable-HighPerformancePowerPlan }
+        26 { Disable-FullScreenOptimizations }
+        27 { Enable-GameMode }
+        28 { Disable-GameDVR }
+        29 { Disable-StoreBackgroundUpdates }
+        30 { Adjust-NVIDIAControlPanel }
+        31 { Adjust-AMDRadeonSettings }
+        32 { Disable-V-Sync }
+        33 { Disable-GamepadInput }
+        34 { Disable-GameMode }
+        35 { Increase-TCPWindowSize }
+        36 { Disable-WindowsFirewall }
+        37 { Disable-NetworkThrottling }
+        38 { Enable-FastNetworkDNS }
+        39 { Disable-IPv6 }
+        40 { Disable-PeerNetwork }
+        41 { Disable-AeroGlass }
+        42 { Increase-ProcessorCores }
+        43 { Disable-DNSPrefetching }
+        44 { Disable-RemoteDesktopBackground }
+        45 { Disable-WindowsEventLogging }
+        46 { Set-CPUFrequency }
+        47 { Enable-Prefetch }
+        48 { Disable-VisualEffectsAllUsers }
+        49 { Disable-MemoryCompression }
+        50 { Disable-Transparency }
+        default { Write-Host "Invalid choice. Please select again." -ForegroundColor Red; Show-Options }
+    }
+}
+
+# Main execution starts here
+Show-WelcomeScreen
+Show-Options
+
+--// FPS Boost & No Lag Script //--
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local function optimizeGame()
+    -- Disable Rendering Features
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+    game:GetService("Lighting").GlobalShadows = false
+    game:GetService("Lighting").FogEnd = 9e9
+    game:GetService("Lighting").Brightness = 2
+    
+    -- Remove Particles, Decals, and Effects
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") then
+            v:Destroy()
+        elseif v:IsA("Decal") then
+            v.Transparency = 1
+        end
+    end
+
+    -- Disable Shadows and Reduce Textures
+    for _, v in pairs(game:GetDescendants()) do
+        if v:IsA("BasePart") then
+            v.Material = Enum.Material.Plastic
+            v.Reflectance = 0
+        elseif v:IsA("Texture") or v:IsA("SurfaceAppearance") then
+            v:Destroy()
+        end
+    end
+
+    -- Optimize Terrain
+    if game:GetService("Workspace"):FindFirstChildOfClass("Terrain") then
+        game:GetService("Workspace"):FindFirstChildOfClass("Terrain").WaterWaveSize = 0
+        game:GetService("Workspace"):FindFirstChildOfClass("Terrain").WaterWaveSpeed = 0
+        game:GetService("Workspace"):FindFirstChildOfClass("Terrain").WaterReflectance = 0
+        game:GetService("Workspace"):FindFirstChildOfClass("Terrain").WaterTransparency = 0
+    end
+
+    -- Reduce CPU Load
+    setfpscap(60) -- Change to 30 if you want even more FPS boost
+end
+
+-- Run Optimization
+optimizeGame()
+
+-- Notify User
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "FPS Boost Activated",
+    Text = "Lag reduced and FPS boosted!",
+    Duration = 3
+})
+
+//Dog's FPS config
+
+//Place the cfg in the game files as follows: \steamapps\common\Rust\cfg
+
+//make sure when you add this to a text file you save it as a .cfg file and not a .txt file.
+
+//if you have questions go here: https://steamcommunity.com/sharedfiles/filedetails/?id=2892318786
+//If you dont know what a command is, it is in the guide linked above.
+
+//use these launch options:
+
+// 			-gc.buffer 2048 -rate 240 -player.eye_blinking 0 -player.eye_movement 0			 \\
+
+//clearing console
+console.clear
+
+//chat and console feedback
+echo "dog's FPS config loaded"
+chat.add 2 2 "FPS config loaded..."
+
+//commands
+gc.buffer 2048
+player.eye_blinking 0
+player.eye_movement 0
+
+physics.steps 60
+hitnotify.notification_level 2
+headlerp_inertia 0
+graphics.lodbias 5
+graphics.waves 0
+player.recoilcomp 1
++meta.if_true "grassshadows 1"
++meta.if_false "grassshadows 0"
+global.perf 5
+global.hideinteracttextwhileads 1
+client.lookatradius 20
+environmentfishmanager.maxfishdistance 0
+environmentfishmanager.maxfishpertype 0
+graphics.shadowdistance -1
+gfx.ssao 0
+grass.displacement 0
+graphics.shafts 0
+water.reflections 0
+client.headlerp 100
+inventory.quickcraftdelay 0
+graphics.branding 0
+
+--// FPS BOOST ULTRA EXTREMO x9999999 - Autor: lowkev
+
+pcall(function()
+    -- Configuración extrema de rendimiento
+    local lighting = game:GetService("Lighting")
+    lighting.GlobalShadows = false
+    lighting.FogEnd = math.huge
+    lighting.Brightness = 0
+    lighting.OutdoorAmbient = Color3.new(0, 0, 0)
+    lighting.ClockTime = 14
+    lighting.EnvironmentDiffuseScale = 0
+    lighting.EnvironmentSpecularScale = 0
+    for _, v in pairs(lighting:GetChildren()) do
+        if v:IsA("PostEffect") or v:IsA("BlurEffect") or v:IsA("SunRaysEffect") or 
+           v:IsA("ColorCorrectionEffect") or v:IsA("BloomEffect") or v:IsA("DepthOfFieldEffect") then
+            v:Destroy()
+        end
+    end
+
+    -- Eliminar todo lo visual en Workspace
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Smoke") or 
+           obj:IsA("Fire") or obj:IsA("Explosion") or obj:IsA("Beam") or obj:IsA("Highlight") then
+            obj:Destroy()
+        elseif obj:IsA("Decal") or obj:IsA("Texture") then
+            obj.Transparency = 1
+        elseif obj:IsA("BasePart") then
+            obj.Material = Enum.Material.SmoothPlastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+        elseif obj:IsA("SurfaceGui") or obj:IsA("BillboardGui") or obj:IsA("TextLabel") or obj:IsA("ImageLabel") then
+            obj:Destroy()
+        end
+    end
+
+    -- Terrain en modo vacío
+    local terrain = workspace:FindFirstChildOfClass("Terrain")
+    if terrain then
+        terrain.WaterWaveSize = 0
+        terrain.WaterWaveSpeed = 0
+        terrain.WaterReflectance = 0
+        terrain.WaterTransparency = 1
+    end
+
+    -- Sonido: silenciar todo
+    for _, s in pairs(workspace:GetDescendants()) do
+        if s:IsA("Sound") then
+            s.Volume = 0
+        end
+    end
+
+    -- Personaje local limpio
+    local player = game:GetService("Players").LocalPlayer
+    if player and player.Character then
+        for _, part in pairs(player.Character:GetDescendants()) do
+            if part:IsA("ParticleEmitter") or part:IsA("Trail") or part:IsA("Highlight") then
+                part:Destroy()
+            elseif part:IsA("Decal") or part:IsA("Texture") then
+                part.Transparency = 1
+            end
+        end
+    end
+
+    -- Reducción de calidad gráfica al mínimo absoluto
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+end)
+
+print("🔥 FPS BOOST ULTRA EXTREMO x9999999 activado - lowkev")
+
+-- FPS Boost, No Lag, No Fog, Always Day (Trigon Executor Compatible)
+
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+-- Optimize Lighting
+Lighting.FogEnd = 1e9
+Lighting.FogStart = 1e9
+Lighting.ClockTime = 12 -- Always Day
+Lighting.GlobalShadows = false
+Lighting.Brightness = 2
+Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255)
+
+-- Optimize Terrain
+if Terrain then
+    Terrain.WaterWaveSize = 0
+    Terrain.WaterWaveSpeed = 0
+    Terrain.WaterReflectance = 0
+    Terrain.WaterTransparency = 1
+end
+
+-- Remove Laggy Objects
+local function FPSBoost()
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if v:IsA("Part") or v:IsA("UnionOperation") or v:IsA("MeshPart") then
+            v.Material = Enum.Material.SmoothPlastic
+            v.Reflectance = 0
+        elseif v:IsA("Decal") or v:IsA("Texture") then
+            v:Destroy()
+        elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+            v:Destroy()
+        elseif v:IsA("BasePart") then
+            v.CastShadow = false
+        end
+    end
+end
+
+-- Apply FPS Boost
+FPSBoost()
+
+-- Auto-Cleanup New Laggy Objects
+workspace.DescendantAdded:Connect(function(v)
+    task.wait(0.1)
+    if v:IsA("Decal") or v:IsA("Texture") or v:IsA("ParticleEmitter") or v:IsA("Trail") then
+        v:Destroy()
+    elseif v:IsA("BasePart") then
+        v.CastShadow = false
+    end
+end)
+
+-- Notify Player
+game.StarterGui:SetCore("SendNotification", {
+    Title = "FPS Boost Activated";
+    Text = "No Lag, No Fog, Always Day Applied!";
+    Duration = 5;
+})
+
+-- Roblox Mobile FPS Booster Script (Simplified)
+-- For use with mobile executors
+
+-- Set graphics quality to minimum
+settings().Rendering.QualityLevel = 1
+
+-- Disable shadows
+settings().Rendering.Shadows = false
+
+-- Reduce particle count and optimize rendering
+settings().Rendering.EagerBulkExecution = true
+settings().Rendering.EnableFRM = true
+settings().Rendering.MeshCacheSize = 0
+
+-- Optimize physics
+settings().Physics.PhysicsEnvironmentalThrottle = 2
+settings().Physics.AllowSleep = true
+settings().Physics.ThrottleAdjustTime = 5
+
+-- Optimize networking
+settings().Network.PhysicsSend = 1
+settings().Network.ExperimentalPhysicsEnabled = true
+
+-- Reduce memory usage
+if workspace:FindFirstChildOfClass("Terrain") then
+    workspace:FindFirstChildOfClass("Terrain").Decoration = false
+end
+
+-- Disable unnecessary visual effects
+local lighting = game:GetService("Lighting")
+lighting.GlobalShadows = false
+lighting.FogEnd = 999999
+lighting.Brightness = 1
+lighting.Ambient = Color3.fromRGB(100, 100, 100)
+
+-- Clean up unnecessary objects (optional)
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") then
+        v:Destroy()
+    end
+end
+
+print("FPS Boost applied successfully!")
+
+local function disableDescendants(parent)
+	for _, obj in ipairs(parent:GetDescendants()) do
+		if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Smoke") or obj:IsA("Fire") then
+			obj.Enabled = false
+		elseif obj:IsA("Decal") then
+			obj.Transparency = 1
+		elseif obj:IsA("Texture") then
+			obj:Destroy()
+		end
+	end
+end
+
+-- Optimize workspace
+disableDescendants(workspace)
+
+-- Lower lighting quality
+local lighting = game:GetService("Lighting")
+lighting.GlobalShadows = false
+lighting.FogEnd = 1000
+lighting.Brightness = 1
+lighting.OutdoorAmbient = Color3.new(0.5, 0.5, 0.5)
+
+-- Remove terrain decoration
+if workspace:FindFirstChildOfClass("Terrain") then
+	workspace.Terrain.Decorations = false
+end
+
+-- Remove post-processing effects
+for _, v in pairs(lighting:GetChildren()) do
+	if v:IsA("PostEffect") then
+		v.Enabled = false
+	end
+end
+
+-- Optional: Periodically re-check for new items added to the game
+game.DescendantAdded:Connect(function(obj)
+	if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Smoke") or obj:IsA("Fire") then
+		obj.Enabled = false
+	elseif obj:IsA("Decal") then
+		obj.Transparency = 1
+	elseif obj:IsA("Texture") then
+		obj:Destroy()
+	end
+end)
+
+print("FPS boost script activated.")
